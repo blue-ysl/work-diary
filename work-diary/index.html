@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>업무 일지</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>업무 일지</h1>
+                <p id="range"></p>
+            </div>
+            <div class="theme-picker" role="group" aria-label="화면 색상 선택">
+                <button class="theme-swatch green" type="button" data-theme="green" aria-label="초록색 테마" title="초록색"></button>
+                <button class="theme-swatch red" type="button" data-theme="red" aria-label="빨간색 테마" title="빨간색"></button>
+                <button class="theme-swatch gray" type="button" data-theme="gray" aria-label="회색 테마" title="회색"></button>
+                <button class="theme-swatch yellow" type="button" data-theme="yellow" aria-label="노란색 테마" title="노란색"></button>
+                <button class="theme-swatch blue" type="button" data-theme="blue" aria-label="파란색 테마" title="파란색"></button>
+            </div>
+        </header>
+        <div class="app-layout">
+            <aside class="saved-sidebar panel" aria-label="저장된 업무 기록">
+                <h2>저장 기록</h2>
+                <button id="connectFolder" type="button">저장 폴더 연결</button>
+                <button id="openSavedFile" type="button">저장 파일 불러오기</button>
+                <input id="savedFile" type="file" accept=".json,application/json" hidden>
+                <p class="folder-help">현재 소스코드 폴더를 선택하면 그 아래 saved-data 폴더에 저장합니다.</p>
+                <p id="folderStatus" class="folder-status" role="status">연결된 폴더가 없습니다.</p>
+                <div id="savedFiles" class="saved-files" aria-live="polite"></div>
+            </aside>
+            <div class="workspace">
+                <section id="drop" class="drop">
+                    <p>업무 기록 JSON 파일을 한 개 또는 두 개 끌어다 놓으세요.</p>
+                    <div class="drop-actions">
+                        <button id="pick">파일 선택</button>
+                        <button id="save" type="button" disabled>파싱 결과 저장</button>
+                        <button id="clear" type="button" disabled>화면 초기화</button>
+                    </div>
+                    <input id="file" type="file" accept=".json,application/json" multiple hidden>
+                    <p id="status" class="status" role="status"></p>
+                </section>
+                <section id="calendarPanel" class="panel" aria-label="월별 달력" hidden>
+                    <div class="toolbar"><button id="prev" aria-label="이전 달">‹ 이전</button><select id="month"
+                            aria-label="조회할 월"></select><button id="next" aria-label="다음 달">다음 ›</button></div>
+                    <div class="grid" id="calendar"></div>
+                    <p class="legend">연한 강조색: 업무 기록이 있는 날짜 · 빨간 글씨: 공휴일 · 숫자: 기록 건수</p>
+                </section>
+                <section id="detailPanel" aria-live="polite" hidden>
+                    <h2 id="date"></h2>
+                    <p id="summary" class="summary"></p>
+                    <div id="records"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="resource/holidays-kr.js"></script>
+    <script src="process_work_record.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
